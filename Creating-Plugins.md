@@ -12,34 +12,15 @@ Create a class implementing BlockInfoPlugin or EntityInfoPlugin:
 package example.info.plugin;
 
 import dev.intelligentcreations.hudium.api.info.plugin.BlockInfoPlugin;
-import net.minecraft.block.BlockState;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.math.BlockPos;
+import dev.intelligentcreations.hudium.api.info.plugin.context.BlockInfoPluginContext;
 
 public class ExamplePlugin implements BlockInfoPlugin {
     @Override
-    public void addInfo(MatrixStack matrices, MinecraftClient client, PlayerEntity camera, float tickDelta, TextRenderer textRenderer, BlockState state, BlockPos pos, int renderX, int renderY) {
+    public void addInfo(BlockInfoPluginContext context) {
         // Do our things here
     }
 
     // Method below can be optionally overridden.
-
-    @Override
-    public boolean occupySpace() {
-        // Defines whether the plugin should take effect.
-        // If you are creating plugins that are optionally shown, override this instead of enabled().
-        return true;
-    }
-
-    @Override
-    public int occupySpaceLines() {
-        // Defines how many lines the plugin will be shown.
-        // Useful when if you want to add info that takes multiple lines.
-        return BlockInfoPlugin.super.occupySpaceLines();
-    }
 
     @Override
     public boolean enabled() {
@@ -83,5 +64,13 @@ Then add the plugin into the "hudium_info" entrypoint in your fabric.mod.json:
   }
 }
 ```
+
+## Adding a line of text
+
+Simply calls the renderText method from the context:
+```java
+context.renderText("A line of text hahaye", 5592405); // 5592405 stands for color here
+```
+No need to worry about space occupying - context has done that for you!
 
 **UNDER CONSTRUCTION**
